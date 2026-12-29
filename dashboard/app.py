@@ -174,7 +174,7 @@ def main() -> None:
                 [
                     {
                         "Modèle": NAMES.get(k, "Le cours ne bouge pas"),
-                        "Erreur type": pct(m["rmse"], 2),
+                        "Erreur moyenne (RMSE)": pct(m["rmse"], 2),
                         "Erreur évitée": pct(m["gain_vs_reference"], 1, True)
                         if "gain_vs_reference" in m
                         else "référence",
@@ -199,6 +199,7 @@ def main() -> None:
         f"Données : Yahoo Finance, jusqu'au {last_day:%d/%m/%Y}. Projet de démonstration, "
         "pas un conseil d'investissement. "
         "[Code source](https://github.com/youssoupha-marega/energy-stock-ai)"
+        " · [Site de l'auteur](https://www.youssouphamarega.com)"
     )
 
 

@@ -14,10 +14,10 @@ Un modèle peut sembler bon tant qu'on ne le compare à rien. Ici, la forêt al�
 
 Le projet montre comment vérifier une idée avant d'investir du temps ou de l'argent dedans.
 
-| Prévision | Erreur type | Erreur évitée | Incertitude (95 %) |
+| Prévision | Erreur moyenne (RMSE) | Erreur évitée | Incertitude (95 %) |
 |---|---|---|---|
 | Le cours ne bouge pas (référence) | 3,16 % | – | – |
-| Moyenne passée | 3,15 % | +0,9 % | 0,0 à +1,9 % |
+| Moyenne passée | 3,15 % | +0,9 % | −0,01 à +1,9 % |
 | Forêt aléatoire | 3,17 % | −0,1 % | −3,7 à +3,3 % |
 | Régression linéaire | 3,18 % | −1,1 % | −7,6 à +4,4 % |
 
@@ -42,7 +42,7 @@ flowchart LR
 - **Données :** cours quotidiens depuis 2000 de 17 entreprises d'énergie. Une dix-huitième est écartée automatiquement, car son historique est trop incomplet.
 - **Variables :** rendements récents du secteur, moyennes mobiles, RSI, volume et jour de la semaine.
 - **Test :** cinq périodes successives. Chaque modèle n'apprend que sur le passé, avec cinq jours d'écart avant la période testée.
-- **Incertitude :** rééchantillonnage par blocs de 20 jours, car des rendements sur cinq jours se chevauchent.
+- **Incertitude :** calculée en tirant au hasard des blocs de 20 jours (bootstrap), car les périodes de cinq jours se chevauchent.
 
 Outils : Python, Kedro, scikit-learn, MLflow, FastAPI, Streamlit, Evidently, Docker, GitHub Actions.
 
@@ -92,4 +92,4 @@ Projet de démonstration. Il ne constitue pas un conseil d'investissement.
 
 ---
 
-Youssoupha Marega · [GitHub](https://github.com/youssoupha-marega) · [LinkedIn](https://linkedin.com/in/youssoupha-marega) · [Licence MIT](LICENSE)
+Youssoupha Marega · [Site](https://www.youssouphamarega.com) · [GitHub](https://github.com/youssoupha-marega) · [LinkedIn](https://linkedin.com/in/youssoupha-marega) · [Licence MIT](LICENSE)
