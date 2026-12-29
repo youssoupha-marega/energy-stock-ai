@@ -1,4 +1,4 @@
-"""Point d'entrée pour la construction des pipelines Kedro."""
+"""Pipelines Kedro disponibles."""
 
 from kedro.pipeline import Pipeline
 
@@ -13,10 +13,9 @@ def register_pipelines() -> dict[str, Pipeline]:
     ingestion = create_ingestion_pipeline()
     features = create_features_pipeline()
     training = create_training_pipeline()
-
     return {
-        '__default__': ingestion + features + training,
-        'ingestion': ingestion,
-        'features': features,
-        'training': training,
+        "__default__": ingestion + features + training,
+        "ingestion": ingestion,
+        "features": features,
+        "training": training,
     }

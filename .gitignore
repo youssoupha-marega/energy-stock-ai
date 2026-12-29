@@ -78,7 +78,6 @@ profile_default/
 ipython_config.py
 
 # pyenv
-.python-version
 
 # celery beat schedule file
 celerybeat-schedule
@@ -139,3 +138,7 @@ Thumbs.db
 
 # Logs
 *.log
+mlflow.db
+mlartifacts/
+conf/local/*
+!conf/local/.gitkeep

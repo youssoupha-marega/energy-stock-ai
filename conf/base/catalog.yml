@@ -1,28 +1,27 @@
-# Kedro Catalog
-# Définit les sources et cibles de données pour les pipelines.
-
-data_raw:
-  type: pandas.ParquetDataSet
-  filepath: data/01_raw/stock_prices.parquet
-  save_args:
-    engine: pyarrow
-  load_args:
-    engine: pyarrow
+prices:
+  type: pandas.ParquetDataset
+  filepath: data/01_raw/prices.parquet
 
 features:
-  type: pandas.ParquetDataSet
+  type: pandas.ParquetDataset
   filepath: data/02_intermediate/features.parquet
-  save_args:
-    engine: pyarrow
 
-model_input:
-  type: pandas.ParquetDataSet
-  filepath: data/03_primary/model_input.parquet
-  save_args:
-    engine: pyarrow
+model:
+  type: pickle.PickleDataset
+  filepath: data/04_models/model.pkl
 
-training_results:
-  type: pandas.ParquetDataSet
-  filepath: data/04_models/training_results.parquet
+# Résultats affichés par la démo, versionnés dans Git
+predictions:
+  type: pandas.CSVDataset
+  filepath: demo/predictions.csv
+  load_args:
+    parse_dates: [date]
   save_args:
-    engine: pyarrow
+    index: false
+    float_format: "%.6f"
+
+metrics:
+  type: json.JSONDataset
+  filepath: demo/metrics.json
+  save_args:
+    indent: 2

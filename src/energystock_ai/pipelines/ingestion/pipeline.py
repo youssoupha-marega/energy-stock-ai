@@ -1,4 +1,4 @@
-"""Pipeline Kedro d'ingestion des données via yfinance."""
+"""Pipeline de collecte."""
 
 from kedro.pipeline import Pipeline, node
 
@@ -9,16 +9,14 @@ def create_pipeline(**kwargs) -> Pipeline:
     return Pipeline(
         [
             node(
-                func=download_stock_data,
-                inputs=["parameters:ingestion.tickers", "parameters:ingestion.start_date"],
-                outputs="data_raw",
-                name="download_stock_data",
+                download_stock_data,
+                ["params:ingestion.tickers", "params:ingestion.start_date"],
+                "prices_raw",
             ),
             node(
-                func=filter_missing_tickers,
-                inputs=["data_raw", "parameters:ingestion.max_missing_pct"],
-                outputs="data_raw",
-                name="filter_missing_tickers",
+                filter_missing_tickers,
+                ["prices_raw", "params:ingestion.max_missing_pct"],
+                "prices",
             ),
         ]
     )

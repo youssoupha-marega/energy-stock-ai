@@ -1,17 +1,9 @@
-# Dockerfile pour le service FastAPI et Streamlit
-
-FROM python:3.10-slim
-
+FROM python:3.12-slim
 WORKDIR /app
-
-# Préférer pip en sidestepping cache
-RUN python -m pip install --upgrade pip
-
-COPY requirements.txt ./
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-ENV PYTHONPATH=/app/src
-
-CMD ["uvicorn", "src.energystock_ai.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+COPY .streamlit .streamlit
+COPY dashboard dashboard
+COPY demo demo
+EXPOSE 8501
+CMD ["streamlit", "run", "dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]

@@ -1,44 +1,38 @@
-"""Tests unitaires pour le pipeline d'ingestion."""
-
 import pandas as pd
 import pytest
 
-from src.energystock_ai.pipelines.ingestion.nodes import download_stock_data, filter_missing_tickers
+from energystock_ai.pipelines.ingestion import nodes
 
 
-class DummyTicker:
-    @staticmethod
-    def download(*args, **kwargs):
-        # Retourne un DataFrame au format attendu par yfinance
-        dates = pd.date_range("2020-01-01", periods=3, freq="D")
-        df = pd.DataFrame(
-            {
-                ("NEE", "Adj Close"): [100, 101, 102],
-                ("NEE", "Volume"): [1000, 1100, 1200],
-                ("D", "Adj Close"): [50, None, 52],
-                ("D", "Volume"): [500, 600, 550],
-            },
-            index=dates,
-        )
-        df.columns = pd.MultiIndex.from_tuples(df.columns)
-        return df
+def fake_yahoo(values):
+    dates = pd.date_range("2020-01-01", periods=3)
+    data = pd.DataFrame(values, index=dates)
+    data.columns = pd.MultiIndex.from_tuples(data.columns)
+    return lambda **kwargs: data
 
 
-def test_filter_missing_tickers():
+def test_download_returns_long_format(monkeypatch):
+    values = {
+        ("NEE", "Adj Close"): [100, 101, 102],
+        ("NEE", "Volume"): [1000, 1100, 1200],
+        ("D", "Adj Close"): [50, None, 52],
+        ("D", "Volume"): [500, 600, 550],
+    }
+    monkeypatch.setattr(nodes.yf, "download", fake_yahoo(values))
+    df = nodes.download_stock_data(["NEE", "D", "ABSENT"], "2020-01-01")
+    assert list(df.columns) == ["date", "ticker", "adj_close", "volume"]
+    assert df.groupby("ticker").size().to_dict() == {"NEE": 3, "D": 3}
+
+
+def test_download_fails_clearly_without_data(monkeypatch):
+    values = {("NEE", "Adj Close"): [None] * 3, ("NEE", "Volume"): [None] * 3}
+    monkeypatch.setattr(nodes.yf, "download", fake_yahoo(values))
+    with pytest.raises(RuntimeError):
+        nodes.download_stock_data(["NEE"], "2020-01-01")
+
+
+def test_filter_drops_incomplete_ticker():
     df = pd.DataFrame(
-        {
-            "date": ["2020-01-01", "2020-01-02", "2020-01-03"],
-            "ticker": ["A", "A", "A"],
-            "adj_close": [1.0, None, 3.0],
-        }
+        {"ticker": ["A"] * 3 + ["B"] * 3, "adj_close": [1, None, 3, 1, 2, 3], "volume": 1.0}
     )
-    filtered = filter_missing_tickers(df, max_missing_pct=0.1)
-    assert filtered.empty
-
-
-def test_download_stock_data_monkeypatch(monkeypatch):
-    monkeypatch.setattr("src.energystock_ai.pipelines.ingestion.nodes.yf", DummyTicker)
-    df = download_stock_data(["NEE", "D"], start_date="2020-01-01")
-    assert "ticker" in df.columns
-    assert set(df["ticker"].unique()) == {"NEE", "D"}
-    assert "adj_close" in df.columns
+    assert set(nodes.filter_missing_tickers(df, 0.1)["ticker"]) == {"B"}

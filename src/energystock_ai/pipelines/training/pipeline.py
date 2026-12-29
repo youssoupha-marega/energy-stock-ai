@@ -1,25 +1,37 @@
-"""Pipeline Kedro pour l'entraînement et le suivi MLflow."""
+"""Pipeline d'évaluation et d'entraînement."""
 
 from kedro.pipeline import Pipeline, node
 
-from .nodes import train_and_register
+from .nodes import backtest, fit_final, score, track
 
 
 def create_pipeline(**kwargs) -> Pipeline:
+    forest, seed = "params:training.random_forest", "params:training.random_state"
     return Pipeline(
         [
             node(
-                func=train_and_register,
-                inputs=[
+                backtest,
+                ["features", "params:features.horizon", "params:training.n_splits", forest, seed],
+                "predictions",
+            ),
+            node(
+                score,
+                ["predictions", "params:training.block", "params:training.n_boot", seed],
+                "metrics_raw",
+            ),
+            node(track, ["metrics_raw", forest, "params:training.experiment"], "metrics"),
+            node(
+                fit_final,
+                [
                     "features",
-                    "parameters:ingestion.target_ticker",
-                    "parameters:training.test_size",
-                    "parameters:training.random_state",
-                    "parameters:training.mlflow_experiment_name",
-                    "parameters:training.random_forest",
+                    "predictions",
+                    "metrics",
+                    "params:ingestion.target_ticker",
+                    "params:features.horizon",
+                    forest,
+                    seed,
                 ],
-                outputs="training_results",
-                name="train_and_register",
+                "model",
             ),
         ]
     )

@@ -1,0 +1,12 @@
+-r requirements.txt
+kedro==1.9.0
+kedro-datasets[pandas-parquetdataset]==10.0.0
+yfinance==1.9.0
+scikit-learn==1.10.0
+mlflow==3.19.0
+fastapi==0.170.3
+uvicorn==0.58.0
+evidently==0.7.23
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.8
