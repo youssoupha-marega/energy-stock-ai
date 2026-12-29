@@ -8,6 +8,12 @@
 
 [![Page de la démo : la réponse, trois chiffres clés et la comparaison des modèles](docs/images/demo.png)](https://energystock-ai-336f6ab6fc72.herokuapp.com/)
 
+## Le problème et la solution
+
+- **Le problème :** Un modèle peut sembler bon et ne rien apporter. Comment le savoir avant de lui faire confiance ?
+- **La solution :** Une démo compare des modèles à la prévision la plus simple, sur 5 485 jours de bourse.
+- **Le résultat :** Aucun modèle ne fait clairement mieux. Le projet le dit dès la première ligne.
+
 ## Pourquoi ce résultat est utile
 
 Un modèle peut sembler bon tant qu'on ne le compare à rien. Ici, la forêt aléatoire prévoit bien la hausse ou la baisse 55,9 % du temps. Cela paraît encourageant, mais répondre « hausse » tous les jours donne 57,2 %.
