@@ -4,9 +4,9 @@
 
 **Réponse : non, pas de façon fiable.** Sur 5 485 jours testés, de 2005 à 2026, aucun modèle ne fait clairement mieux que la prévision la plus simple : « le cours ne bouge pas ».
 
-### 👉 [Voir la démo en ligne](https://energystock-ai-336f6ab6fc72.herokuapp.com/)
+### 👉 [Voir la démo en ligne](https://energystock.youssouphamarega.com/)
 
-[![Page de la démo : la réponse, trois chiffres clés et la comparaison des modèles](docs/images/demo.png)](https://energystock-ai-336f6ab6fc72.herokuapp.com/)
+[![Page de la démo : la réponse, trois chiffres clés et la comparaison des modèles](docs/images/demo.png)](https://energystock.youssouphamarega.com/)
 
 ## Le problème et la solution
 
