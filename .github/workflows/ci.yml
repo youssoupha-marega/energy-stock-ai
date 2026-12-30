@@ -48,4 +48,4 @@ jobs:
         run: |
           printf 'machine git.heroku.com\n  login heroku\n  password %s\n' "$HEROKU_API_KEY" > ~/.netrc
           chmod 600 ~/.netrc
-          git push "https://git.heroku.com/$APP.git" HEAD:refs/heads/main
+          git push --force "https://git.heroku.com/$APP.git" HEAD:refs/heads/main
