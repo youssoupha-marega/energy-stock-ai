@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Heroku lance ce script à la fin de la construction.
+set -e
+python apercu.py
